@@ -1,0 +1,544 @@
+<!doctype html>
+<html class="dark" lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IA + Soldadura Robotizada + Realidad Virtual</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "tertiary-fixed": "#ffdbd0",
+              "surface-container-high": "#262937",
+              "secondary-fixed": "#74f5ff",
+              "secondary-fixed-dim": "#00dbe7",
+              "outline-variant": "#424656",
+              "outline": "#8c90a1",
+              "on-primary-container": "#f8f7ff",
+              "on-surface": "#e0e1f4",
+              "surface-container-low": "#181b28",
+              "primary-fixed-dim": "#b3c5ff",
+              "on-tertiary": "#5d1900",
+              "tertiary-container": "#cc4204",
+              "on-secondary": "#00363a",
+              "surface-container-lowest": "#0a0d1a",
+              "inverse-on-surface": "#2d303e",
+              "tertiary": "#ffb59d",
+              "inverse-surface": "#e0e1f4",
+              "surface-variant": "#313443",
+              "surface-container-highest": "#313443",
+              "on-tertiary-container": "#fff6f4",
+              "on-primary": "#002b75",
+              "on-tertiary-fixed": "#390c00",
+              "secondary-container": "#00f1fe",
+              "error": "#ffb4ab",
+              "inverse-primary": "#0054d6",
+              "on-surface-variant": "#c2c6d8",
+              "error-container": "#93000a",
+              "on-tertiary-fixed-variant": "#832600",
+              "on-secondary-container": "#006a70",
+              "surface-dim": "#101320",
+              "on-primary-fixed-variant": "#003fa4",
+              "on-secondary-fixed-variant": "#004f54",
+              "on-background": "#e0e1f4",
+              "on-secondary-fixed": "#002022",
+              "surface-container": "#1c1f2d",
+              "on-error": "#690005",
+              "surface-tint": "#b3c5ff",
+              "primary-container": "#0066ff",
+              "primary": "#b3c5ff",
+              "surface": "#101320",
+              "surface-bright": "#363847",
+              "secondary": "#ddfcff",
+              "on-error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#ffb59d",
+              "background": "#101320",
+              "on-primary-fixed": "#001849",
+              "primary-fixed": "#dae1ff"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "gutter": "24px",
+              "unit": "8px",
+              "margin-page": "64px",
+              "container-max-width": "1280px"
+            },
+            "fontFamily": {
+              "data-ui": ["JetBrains Mono"],
+              "label-caps": ["JetBrains Mono"],
+              "headline-lg": ["Inter"],
+              "body-md": ["Inter"],
+              "display-lg": ["Inter"],
+              "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+              "data-ui": ["14px", { "lineHeight": "1.4", "fontWeight": "400" }],
+              "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500" }],
+              "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+              "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+              "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+              "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      .glass-panel {
+        background: rgba(20, 26, 46, 0.8);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      .glow-hover:hover {
+        box-shadow: 0 0 15px rgba(0, 102, 255, 0.5);
+        border-color: #0066ff;
+      }
+      .hero-overlay {
+        background: linear-gradient(to bottom, rgba(10, 13, 26, 0.3) 0%, rgba(10, 13, 26, 1) 100%);
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/20 shadow-[0_0_15px_rgba(0,102,255,0.1)] transition-all duration-300 ease-in-out">
+      <div class="flex justify-between items-center px-gutter py-4 max-w-container-max-width mx-auto">
+        <div class="flex items-center gap-4">
+        </div>
+        <div class="hidden md:flex items-center gap-8 font-data-ui text-data-ui">
+          <a class="text-primary border-b-2 border-primary pb-1" href="#inicio">Inicio</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors" href="#pilares">Tecnología</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors" href="#actividades">Fases del Proyecto</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors" href="#impacto">Impacto</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors" href="#colaboradores">Colaboradores</a>
+        </div>
+        <button class="md:hidden text-on-surface">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img alt="Soldadura robotizada" class="w-full h-full object-cover object-center opacity-40" src="assets/images/formacion2.jpg"/>
+        <div class="absolute inset-0 hero-overlay"></div>
+      </div>
+      <div class="relative z-10 w-full max-w-container-max-width mx-auto px-gutter flex flex-col items-center text-center">
+        <div class="glass-panel p-8 md:p-12 rounded-2xl max-w-4xl backdrop-blur-xl border border-outline-variant/30 shadow-2xl relative overflow-hidden">
+          <h1 class="font-display-lg text-display-lg text-white mb-4 tracking-tight">
+            IA para la Verificación de Soldadura Robotizada Asistida por Realidad Virtual
+          </h1>
+          <p class="font-body-md text-body-md text-secondary-fixed mb-6 text-xl font-semibold">
+            El futuro de la industria y la Formación Profesional, hoy.
+          </p>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-4 max-w-2xl mx-auto">
+            ¿Es posible unir Realidad Virtual, Inteligencia Artificial y Robótica para revolucionar el aprendizaje industrial? Durante dos años, el <span class="text-on-surface font-semibold">CIFP Laudioalde LHII</span>, el <span class="text-on-surface font-semibold">I.E.S. Universidad Laboral de Toledo</span> y la ingeniería <span class="text-on-surface font-semibold">Ingenet Automatización</span> hemos trabajado en equipo para demostrar que sí.
+          </p>
+          <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">
+            Hemos diseñado e implantado una metodología formativa avanzada de soldadura robotizada MIG-MAG que fusiona procesos de aprendizaje virtuales y reales.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería de fotos -->
+    
+    <!-- 3 Pilares -->
+    <section id="pilares" class="py-24 bg-surface-container-lowest relative z-20">
+      <div class="max-w-container-max-width mx-auto px-gutter">
+        <h2 class="font-display-lg text-headline-lg md:text-display-lg text-white mb-12 text-center">
+          Los 3 Pilares Tecnológicos del Proyecto
+        </h2>
+
+        <section class="py-16 bg-surface-container-lowest">
+      <div class="max-w-container-max-width mx-auto px-gutter">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl overflow-hidden h-64">
+            <img src="assets/images/general5.jpeg" alt="Proyecto de Innovación" class="w-full h-full object-cover opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-500"/>
+          </div>
+          <div class="rounded-xl overflow-hidden h-64">
+            <img src="assets/images/general2.jpg" alt="Proyecto de Innovación" class="w-full h-full object-cover opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-500"/>
+          </div>
+          <div class="rounded-xl overflow-hidden h-64">
+            <img src="assets/images/general1.jpeg" alt="Proyecto de Innovación" class="w-full h-full object-cover opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-500"/>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Pilar 1 -->
+          <div class="glass-panel rounded-xl overflow-hidden group glow-hover transition-all duration-300 relative p-8">
+            <div class="absolute top-4 right-4 font-data-ui text-xs text-primary px-2 py-1 border border-primary/30 rounded bg-surface/50 z-10">01</div>
+            <div class="inline-flex items-center gap-2 bg-primary/10 text-primary border border-primary/20 px-3 py-1 rounded-full font-label-caps mb-4 text-xs">
+              ENTORNO VIRTUAL
+            </div>
+            <h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-4">Simulación Inmersiva</h3>
+            <p class="text-on-surface-variant font-body-md">Utilizamos el sistema Lincoln Electric VRTEX 360 para entrenar las competencias clave del alumnado (orientación, velocidad, pulso) antes de dar el salto al taller. Una formación segura, ecológica y altamente eficiente.</p>
+          </div>
+          <!-- Pilar 2 -->
+          <div class="glass-panel rounded-xl overflow-hidden group glow-hover transition-all duration-300 relative p-8">
+            <div class="absolute top-4 right-4 font-data-ui text-xs text-primary px-2 py-1 border border-primary/30 rounded bg-surface/50 z-10">02</div>
+            <div class="inline-flex items-center gap-2 bg-primary/10 text-primary border border-primary/20 px-3 py-1 rounded-full font-label-caps mb-4 text-xs">
+              ENTORNO REAL
+            </div>
+            <h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-4">Soldadura Robótica</h3>
+            <p class="text-on-surface-variant font-body-md">Integramos una célula robotizada basada en el brazo colaborativo Universal Robots UR5 para ejecutar operaciones de soldadura en condiciones industriales reales.</p>
+          </div>
+          <!-- Pilar 3 -->
+          <div class="glass-panel rounded-xl overflow-hidden group glow-hover transition-all duration-300 relative p-8">
+            <div class="absolute top-4 right-4 font-data-ui text-xs text-primary px-2 py-1 border border-primary/30 rounded bg-surface/50 z-10">03</div>
+            <div class="inline-flex items-center gap-2 bg-primary/10 text-primary border border-primary/20 px-3 py-1 rounded-full font-label-caps mb-4 text-xs">
+              CONTROL DE CALIDAD CON IA
+            </div>
+            <h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-4">Inspección Inteligente</h3>
+            <p class="text-on-surface-variant font-body-md">Desarrollamos una plataforma de control de calidad capaz de inspeccionar cordones en tiempo real mediante visión artificial 2D y modelos de Deep Learning entrenados para detectar porosidades superficiales.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   
+
+    <!-- Doble Ojo de la IA -->
+    <section class="py-24 bg-surface relative">
+      <div class="max-w-container-max-width mx-auto px-gutter">
+        <div class="glass-panel rounded-xl overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-2">
+            <!-- Texto izquierda -->
+            <div class="p-8 md:p-12 flex flex-col justify-center">
+              <p class="font-label-caps text-label-caps text-primary mb-2">NUESTRO MAYOR HITO</p>
+              <h2 class="font-display-lg text-headline-lg md:text-display-lg text-white mb-6">El Doble Ojo de la IA</h2>
+              <p class="text-on-surface-variant font-body-md mb-8">
+                Incorporamos tecnologías avanzadas de análisis que nos permiten nutrir futuros modelos predictivos:
+              </p>
+              <div class="flex flex-col gap-4">
+                <div class="flex gap-4 p-5 rounded-xl bg-surface-variant/40 border border-outline-variant/30">
+                  <div>
+                    <h4 class="text-on-surface font-semibold mb-1">Monitorización Térmica</h4>
+                    <p class="text-on-surface-variant text-sm">Una cámara térmica analiza la geometría y registra las variables térmicas del cordón durante el propio proceso de soldadura.</p>
+                  </div>
+                </div>
+                <div class="flex gap-4 p-5 rounded-xl bg-surface-variant/40 border border-outline-variant/30">
+                  <div>
+                    <h4 class="text-on-surface font-semibold mb-1">Inferencia Automatizada</h4>
+                    <p class="text-on-surface-variant text-sm">Un modelo inteligente clasifica las piezas e identifica los defectos superficiales de forma automática.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Imagen derecha -->
+            <div class="flex items-center justify-center p-8 bg-surface-variant/20">
+              <img src="assets/images/IA.png" alt="Sistema de visión IA" class="max-w-full max-h-[400px] w-auto h-auto object-contain"/>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actividades y Eventos -->
+    <section id="actividades" class="py-24 bg-surface-container-lowest relative">
+      <div class="max-w-container-max-width mx-auto px-gutter">
+        <h2 class="font-display-lg text-headline-lg md:text-display-lg text-white text-center mb-4">Fases del Proyecto</h2>
+        <p class="text-on-surface-variant font-body-md text-center mb-12 max-w-2xl mx-auto">
+          Explora las cuatro fases que componen el ciclo completo del Proyecto de Innovación, desde la formación inicial hasta la difusión de resultados.
+        </p>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 mb-10" id="event-tabs">
+          <button onclick="switchTab('formacion')" id="tab-formacion" class="tab-btn tab-active flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200">Formación</button>
+          <button onclick="switchTab('desarrollo')" id="tab-desarrollo" class="tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 glass-panel text-on-surface-variant hover:text-on-surface">Desarrollo</button>
+          <button onclick="switchTab('difusion')" id="tab-difusion" class="tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 glass-panel text-on-surface-variant hover:text-on-surface">Difusión</button>
+          <button onclick="switchTab('cierre')" id="tab-cierre" class="tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 glass-panel text-on-surface-variant hover:text-on-surface">Cierre</button>
+        </div>
+
+        <!-- Panels -->
+        <div id="panel-formacion" class="tab-panel grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <div class="glass-panel rounded-2xl p-8 border border-white/10 flex flex-col gap-6">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>
+              <h3 class="text-2xl font-bold text-white">Formación</h3>
+            </div>
+            <p class="text-on-surface-variant leading-relaxed">El equipo de profesores se desplazó a empresas y ferias para adquirir las destrezas técnicas necesarias en sistemas de soldadura robotizada.
+Sesiones de trabajo junto a los ingenieros de Ingenet para aprender a configurar los sistemas ópticos, calibrar la cámara térmica y comprender el entrenamiento de los modelos de Deep Learning.
+Todo este conocimiento se transfiere al aula.</p>
+          </div>
+          <div class="carousel-container relative rounded-2xl overflow-hidden" style="height:320px;">
+            <div class="carousel-track flex h-full transition-transform duration-500 ease-in-out">
+              <img src="assets/images/formacion1.jpeg" class="carousel-slide min-w-full h-full object-cover" alt="Formación 1"/>
+              <img src="assets/images/formacion2.jpg" class="carousel-slide min-w-full h-full object-cover" alt="Formación 2"/>
+              <img src="assets/images/formacion3.jpg" class="carousel-slide min-w-full h-full object-cover" alt="Formación 3"/>
+              <img src="assets/images/formacion4.jpeg" class="carousel-slide min-w-full h-full object-cover" alt="Formación 4"/>
+              <img src="assets/images/formacion5.jpeg" class="carousel-slide min-w-full h-full object-cover" alt="Formación 5"/>
+              <img src="assets/images/formacion6.jpeg" class="carousel-slide min-w-full h-full object-cover" alt="Formación 6"/>
+              <img src="assets/images/formacion7.jpeg" class="carousel-slide min-w-full h-full object-cover" alt="Formación 7"/>
+              <img src="assets/images/formacion8.jpg" class="carousel-slide min-w-full h-full object-cover" alt="Formación 8"/>
+            </div>
+            <button onclick="prevSlide(this)" class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-9 h-9 rounded-full flex items-center justify-center transition">&#8592;</button>
+            <button onclick="nextSlide(this)" class="carousel-next absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-9 h-9 rounded-full flex items-center justify-center transition">&#8594;</button>
+            <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2"></div>
+          </div>
+        </div>
+
+        <div id="panel-desarrollo" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <div class="glass-panel rounded-2xl p-8 border border-white/10 flex flex-col gap-6">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+              <h3 class="text-2xl font-bold text-white">Desarrollo</h3>
+            </div>
+            <div class="text-on-surface-variant leading-relaxed flex flex-col gap-4">
+              <p>Integración del sistema de visión artificial con el controlador del robot, entrenamiento del modelo de detección de defectos, y desarrollo del entorno de simulación VR.</p>
+              <p>Ingenet Automatización desarrolla un sistema de inspección automática, trazable y en tiempo real para cada cordón de soldadura realizado por el robot.</p>
+              <p class="text-on-surface font-medium">Esta solución industrial de vanguardia combina dos tecnologías de visión complementarias:</p>
+              <ul class="flex flex-col gap-3">
+                <li class="flex gap-3 items-start">
+                  <span class="text-primary mt-1 shrink-0">·</span>
+                  <span><span class="text-on-surface font-semibold">Monitorización Térmica:</span> Mediante una cámara térmica se analiza el comportamiento del cordón durante la soldadura, calculando automáticamente su ancho, alto y la evolución de la temperatura máxima.</span>
+                </li>
+                <li class="flex gap-3 items-start">
+                  <span class="text-primary mt-1 shrink-0">·</span>
+                  <span><span class="text-on-surface font-semibold">Inspección Visual con Deep Learning:</span> A través de una cámara lineal instalada sobre una cinta transportadora, un modelo de Inteligencia Artificial específicamente entrenado detecta imperfecciones superficiales, localiza y mide el tamaño de los poros, y emite la clasificación automática de la pieza como <span class="text-emerald-400 font-semibold">OK</span> / <span class="text-red-400 font-semibold">NOK</span>.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="carousel-container relative rounded-2xl overflow-hidden" style="height:320px;">
+            <div class="carousel-track flex h-full transition-transform duration-500 ease-in-out">
+              <img src="assets/images/desarrollo1.jpg" class="carousel-slide min-w-full h-full object-cover" alt="Desarrollo 1"/>
+              <img src="assets/images/desarrollo2.jpg" class="carousel-slide min-w-full h-full object-cover" alt="Desarrollo 2"/>
+              <img src="assets/images/desarrollo3.jpg" class="carousel-slide min-w-full h-full object-cover" alt="Desarrollo 3"/>
+              <img src="assets/images/desarrollo4.jpg" class="carousel-slide min-w-full h-full object-cover" alt="Desarrollo 4"/>
+              <img src="assets/images/desarrollo5.png" class="carousel-slide min-w-full h-full object-cover" alt="Desarrollo 5"/>
+              <img src="assets/images/desarrollo6.png" class="carousel-slide min-w-full h-full object-cover" alt="Desarrollo 6"/>
+              <img src="assets/images/desarrollo7.jpeg" class="carousel-slide min-w-full h-full object-cover" alt="Desarrollo 7"/>
+              <img src="assets/images/desarrollo8.jpeg" class="carousel-slide min-w-full h-full object-cover" alt="Desarrollo 8"/>
+              <img src="assets/images/desarrollo9.jpeg" class="carousel-slide min-w-full h-full object-cover" alt="Desarrollo 9"/>
+              <img src="assets/images/desarrollo10.jpeg" class="carousel-slide min-w-full h-full object-cover" alt="Desarrollo 10"/>
+            </div>
+            <button onclick="prevSlide(this)" class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-9 h-9 rounded-full flex items-center justify-center transition">&#8592;</button>
+            <button onclick="nextSlide(this)" class="carousel-next absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-9 h-9 rounded-full flex items-center justify-center transition">&#8594;</button>
+            <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2"></div>
+          </div>
+        </div>
+
+        <div id="panel-difusion" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <div class="glass-panel rounded-2xl p-8 border border-white/10 flex flex-col gap-6">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-violet-400"></span>
+              <h3 class="text-2xl font-bold text-white">Difusión</h3>
+            </div>
+            <p class="text-on-surface-variant leading-relaxed">Presentaciones en jornadas de innovación FP como la Jornada de Proyectos de Innovación de Tknika o la feria de FP en Castilla la Mancha,  publicaciones en redes educativas, demostraciones abiertas para empresas del sector como Jornada de difusión para empresas de Aiaraldeay,  participación en ferias tecnológicas como Advance Factories, Aquitania Robotics Day y el Robotorium de Edimburgo . El objetivo es transferir el conocimiento generado al ecosistema industrial y formativo del entorno.</p>
+          </div>
+          <div class="carousel-container relative rounded-2xl overflow-hidden" style="height:320px;">
+            <div class="carousel-track flex h-full transition-transform duration-500 ease-in-out">
+              <img src="assets/images/difursion1.jpg" class="carousel-slide min-w-full h-full object-cover" alt="Difusión 1"/>
+              <img src="assets/images/difusion2.jpg" class="carousel-slide min-w-full h-full object-cover" alt="Difusión 2"/>
+              <img src="assets/images/difusion3.jpg" class="carousel-slide min-w-full h-full object-cover" alt="Difusión 3"/>
+              <img src="assets/images/difusion4.jpg" class="carousel-slide min-w-full h-full object-cover" alt="Difusión 4"/>
+              <img src="assets/images/difusion6.jpeg" class="carousel-slide min-w-full h-full object-cover" alt="Difusión 5"/>
+              <img src="assets/images/difusion7.jpeg" class="carousel-slide min-w-full h-full object-cover" alt="Difusión 6"/>
+              <img src="assets/images/difusion8.jpeg" class="carousel-slide min-w-full h-full object-cover" alt="Difusión 7"/>
+              <img src="assets/images/difusion9.jpeg" class="carousel-slide min-w-full h-full object-cover" alt="Difusión 8"/>
+            </div>
+            <button onclick="prevSlide(this)" class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-9 h-9 rounded-full flex items-center justify-center transition">&#8592;</button>
+            <button onclick="nextSlide(this)" class="carousel-next absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-9 h-9 rounded-full flex items-center justify-center transition">&#8594;</button>
+            <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2"></div>
+          </div>
+        </div>
+
+        <div id="panel-cierre" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <div class="glass-panel rounded-2xl p-8 border border-white/10 flex flex-col gap-6">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <h3 class="text-2xl font-bold text-white">Cierre</h3>
+            </div>
+            <p class="text-on-surface-variant leading-relaxed">A lo largo de los 24 meses de ejecución, la distancia geográfica entre comunidades autónomas no fue un obstáculo. Se establece un flujo constante de comunicación mediante reuniones telemáticas y encuentros presenciales periódicos para supervisar los paquetes de trabajo, evaluar los indicadores y resolver los desafíos técnicos del sistema de Inteligencia Artificial. </p>
+             <p class="text-on-surface-variant leading-relaxed">El broche de oro del proyecto. El encuentro presencial de cierre sirvió para realizar la evaluación conjunta de los resultados, validar el funcionamiento definitivo de la plataforma de control de calidad por visión e IA de Ingenet, y trazar las líneas de continuidad para la medición energética en futuros proyectos conjuntos.</p>
+          </div>
+          <div class="carousel-container relative rounded-2xl overflow-hidden" style="height:320px;">
+            <div class="carousel-track flex h-full transition-transform duration-500 ease-in-out">
+              <img src="assets/images/cierre1.jpg" class="carousel-slide min-w-full h-full object-cover" alt="Cierre 1"/>
+              <img src="assets/images/cierre2.png" class="carousel-slide min-w-full h-full object-cover" alt="Cierre 2"/>
+              <img src="assets/images/cierre3.jpeg" class="carousel-slide min-w-full h-full object-cover" alt="Cierre 3"/>
+              <img src="assets/images/cierre4.jpeg" class="carousel-slide min-w-full h-full object-cover" alt="Cierre 4"/>
+            </div>
+            <button onclick="prevSlide(this)" class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-9 h-9 rounded-full flex items-center justify-center transition">&#8592;</button>
+            <button onclick="nextSlide(this)" class="carousel-next absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-9 h-9 rounded-full flex items-center justify-center transition">&#8594;</button>
+            <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <style>
+      .tab-active { background-color: #0066ff; color: white; box-shadow: 0 0 12px rgba(0,102,255,0.5); }
+    </style>
+    <script>
+      // Tabs
+      function switchTab(id) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('glass-panel','text-on-surface-variant');
+        });
+        document.getElementById('panel-' + id).classList.remove('hidden');
+        const btn = document.getElementById('tab-' + id);
+        btn.classList.add('tab-active');
+        btn.classList.remove('glass-panel','text-on-surface-variant');
+      }
+
+      // Carousels
+      document.querySelectorAll('.carousel-container').forEach(container => {
+        const track = container.querySelector('.carousel-track');
+        const slides = container.querySelectorAll('.carousel-slide');
+        const dotsContainer = container.querySelector('.carousel-dots');
+        let current = 0;
+        let timer;
+
+        // Build dots
+        slides.forEach((_, i) => {
+          const dot = document.createElement('button');
+          dot.className = 'w-2 h-2 rounded-full transition-all ' + (i === 0 ? 'bg-white' : 'bg-white/40');
+          dot.onclick = () => goTo(i);
+          dotsContainer.appendChild(dot);
+        });
+
+        function goTo(index) {
+          current = (index + slides.length) % slides.length;
+          track.style.transform = 'translateX(-' + (current * 100) + '%)';
+          dotsContainer.querySelectorAll('button').forEach((d, i) => {
+            d.className = 'w-2 h-2 rounded-full transition-all ' + (i === current ? 'bg-white' : 'bg-white/40');
+          });
+        }
+
+        container.querySelector('.carousel-prev').onclick = () => { clearInterval(timer); goTo(current - 1); startTimer(); };
+        container.querySelector('.carousel-next').onclick = () => { clearInterval(timer); goTo(current + 1); startTimer(); };
+
+        function startTimer() { timer = setInterval(() => goTo(current + 1), 3500); }
+        startTimer();
+        container.addEventListener('mouseenter', () => clearInterval(timer));
+        container.addEventListener('mouseleave', startTimer);
+      });
+    </script>
+
+    <!-- Impacto -->
+    <section id="impacto" class="py-24 bg-surface-container-lowest relative">
+      <div class="max-w-container-max-width mx-auto px-gutter">
+        <h2 class="font-display-lg text-headline-lg md:text-display-lg text-white mb-6 text-center">Impacto y Valor Añadido</h2>
+        <p class="text-on-surface-variant font-body-md text-center mb-12 max-w-3xl mx-auto">
+          Este proyecto demuestra la viabilidad de trasladar las tecnologías de la Industria 4.0 e Industria 5.0 directamente a las aulas de FP. Gracias a esta iniciativa:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <div class="glass-panel p-8 rounded-xl">
+            <p class="text-on-surface-variant font-body-md">Potenciamos las competencias digitales del alumnado en robótica, visión e IA.</p>
+          </div>
+          <div class="glass-panel p-8 rounded-xl">
+            <p class="text-on-surface-variant font-body-md">Creamos un ecosistema de colaboración estable entre los centros de FP y el tejido empresarial de la comarca.</p>
+          </div>
+          <div class="glass-panel p-8 rounded-xl">
+            <p class="text-on-surface-variant font-body-md">Generamos materiales didácticos y demostradores reales que ya están listos para ser transferidos a otros centros y empresas del sector.</p>
+          </div>
+        </div>
+        <div class="glass-panel p-8 rounded-xl border border-primary/30 text-center">
+          <p class="text-primary font-body-md text-lg">
+            💡 <em>El proyecto en una frase:</em> Hemos sentado las bases de la soldadura inteligente y el control de calidad automatizado en la Formación Profesional del siglo XXI.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Entidades Colaboradoras -->
+    <section id="colaboradores" class="py-24 bg-surface-container-low relative border-t border-outline-variant/10">
+      <div class="max-w-container-max-width mx-auto px-gutter">
+        <h2 class="font-display-lg text-headline-lg md:text-display-lg text-white mb-12 text-center">Entidades Colaboradoras</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+           <!-- CIFP Laudioalde -->
+          <div class="glass-panel p-8 rounded-xl hover:border-primary/50 transition-all duration-300 group flex flex-col items-center text-center">
+            <div class="w-24 h-24 rounded-full bg-surface-variant border-2 border-outline-variant/50 group-hover:border-primary/50 transition-colors mb-6 overflow-hidden flex items-center justify-center">
+              <img src="assets/images/logoLaudioalde.jpeg" alt="Logo CIFP Laudioalde LHII" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+              <span class="material-symbols-outlined text-primary text-3xl hidden">precision_manufacturing</span>
+            </div>
+            <h4 class="font-headline-lg text-[20px] text-white mb-3">CIFP Laudioalde LHII</h4>
+            <p class="text-on-surface-variant text-sm mb-6 flex-1">Centro Integrado de Formación Profesional especializado en automatización.</p>
+            <a href="https://www.laudioalde.eus/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/40 text-primary text-sm font-data-ui hover:bg-primary/10 transition-colors">
+              <span class="material-symbols-outlined text-[16px]">language</span>
+              Visitar sitio web
+            </a>
+          </div>
+
+          <!-- IES Toledo -->
+          <div class="glass-panel p-8 rounded-xl hover:border-primary/50 transition-all duration-300 group flex flex-col items-center text-center">
+            <div class="w-24 h-24 rounded-full bg-surface-variant border-2 border-outline-variant/50 group-hover:border-primary/50 transition-colors mb-6 overflow-hidden flex items-center justify-center">
+              <img src="assets/images/logoLaboral.png" alt="Logo IES Universidad Laboral de Toledo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+              <span class="material-symbols-outlined text-primary text-3xl hidden">school</span>
+            </div>
+            <h4 class="font-headline-lg text-[20px] text-white mb-3">IES Univ. Laboral de Toledo</h4>
+            <p class="text-on-surface-variant text-sm mb-6 flex-1">Centro educativo de referencia en formación profesional industrial y tecnológica.</p>
+            <a href="https://www.ulaboral.org/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/40 text-primary text-sm font-data-ui hover:bg-primary/10 transition-colors">
+              <span class="material-symbols-outlined text-[16px]">language</span>
+              Visitar sitio web
+            </a>
+          </div>
+
+          <!-- Ingenet -->
+          <div class="glass-panel p-8 rounded-xl hover:border-primary/50 transition-all duration-300 group flex flex-col items-center text-center">
+            <div class="w-24 h-24 rounded-full bg-surface-variant border-2 border-outline-variant/50 group-hover:border-primary/50 transition-colors mb-6 overflow-hidden flex items-center justify-center">
+              <img src="assets/images/logoIngenet.png" alt="Logo Ingenet Automatización" class="w-full h-full object-contain p-2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+              <span class="material-symbols-outlined text-primary text-3xl hidden">memory</span>
+            </div>
+            <h4 class="font-headline-lg text-[20px] text-white mb-3">Ingenet Automatización</h4>
+            <p class="text-on-surface-variant text-sm mb-6 flex-1">Socio tecnológico proveedor de soluciones avanzadas en robótica industrial.</p>
+            <a href="https://arisens-ingenet.com/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/40 text-primary text-sm font-data-ui hover:bg-primary/10 transition-colors">
+              <span class="material-symbols-outlined text-[16px]">language</span>
+              Visitar sitio web
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest w-full rounded-t-xl border-t border-outline-variant/30 mt-24">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-gutter py-12 max-w-container-max-width mx-auto">
+        <div class="flex flex-col gap-4">
+          <p class="font-data-ui text-data-ui text-on-surface-variant/70">
+            © 2024-25 Proyecto de Innovación FP. CIFP Laudioalde LHII · IES Universidad Laboral de Toledo · Ingenet Automatización.
+          </p>
+        </div>
+        <div class="flex flex-col gap-4">
+          <h5 class="font-label-caps text-label-caps text-on-surface-variant mb-2">FINANCIADO POR</h5>
+          <div class="flex items-center gap-6 flex-nowrap">
+            <div class="flex items-center gap-2 shrink-0">
+              <img src="assets/images/logoEU.jpg" alt="Logo UE" class="h-10 w-auto object-contain"/>
+              <div class="flex flex-col leading-tight">
+                <span class="text-on-surface-variant text-xs font-semibold">Financiado por la Unión Europea</span>
+                <span class="text-on-surface-variant/60 text-xs">NextGenerationEU</span>
+              </div>
+            </div>
+            <img src="assets/images/logoMinisterio.png" alt="Ministerio de Educación" class="h-10 w-auto object-contain shrink-0"/>
+            <img src="assets/images/logoR.png" alt="Plan de Recuperación" class="h-10 w-auto object-contain shrink-0"/>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>
